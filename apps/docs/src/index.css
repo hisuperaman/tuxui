@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "tuxui/styles";
+
+/* ─── Docs-only tokens ─────────────────────────────────────────── */
+:root {
+  --code-kw:   #7c3aed;
+  --code-str:  #a16207;
+  --code-tag:  #0f766e;
+  --code-attr: #5c5c66;
+  --code-com:  #a1a1aa;
+  --code-num:  #c2410c;
+}
+.dark {
+  --code-kw:   #c4b5fd;
+  --code-str:  #fcd34d;
+  --code-tag:  #5eead4;
+  --code-attr: #a1a1aa;
+  --code-com:  #63636e;
+  --code-num:  #fdba74;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+}
+
+/* Syntax tokens */
+.tok-kw   { color: var(--code-kw); }
+.tok-str  { color: var(--code-str); }
+.tok-tag  { color: var(--code-tag); }
+.tok-attr { color: var(--code-attr); }
+.tok-com  { color: var(--code-com); font-style: italic; }
+.tok-num  { color: var(--code-num); }
+
+/* Inline code in prose */
+.prose-code {
+  font-family: var(--tux-font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: var(--tux-radius-sm);
+  background: var(--tux-muted);
+  border: 1px solid var(--tux-border);
+  white-space: nowrap;
+}
+
+/* Thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tux-border-strong) transparent;
+}
+
+/* Blinking terminal cursor */
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.cursor-blink {
+  animation: cursor-blink 1.1s steps(1) infinite;
+}

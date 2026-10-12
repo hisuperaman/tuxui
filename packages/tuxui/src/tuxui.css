@@ -1,0 +1,203 @@
+/**
+ * TuxUI — design tokens & theme
+ *
+ * Import AFTER tailwindcss in your root stylesheet:
+ *
+ *   @import "tailwindcss";
+ *   @import "tuxui/styles";
+ */
+
+/* Tailwind v4 ignores node_modules when scanning for classes —
+   point it at the compiled components so their utilities are generated. */
+@source "./index.js";
+
+/* `dark:` follows the .dark class / data-theme attribute set by ThemeProvider */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* ═══════════════════════════════════════════════
+   LIGHT
+══════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --tux-bg:            #ffffff;
+  --tux-bg-subtle:     #fafafa;
+  --tux-surface:       #ffffff;
+  --tux-overlay:       #ffffff;
+  --tux-muted:         #f4f4f5;
+
+  /* Text */
+  --tux-fg:            #0a0a0a;
+  --tux-fg-muted:      #5c5c66;
+  --tux-fg-subtle:     #a1a1aa;
+
+  /* Lines */
+  --tux-border:        #e4e4e7;
+  --tux-border-strong: #d4d4d8;
+  --tux-ring:          #a1a1aa;
+
+  /* Primary — ink */
+  --tux-primary:       #18181b;
+  --tux-primary-fg:    #fafafa;
+  --tux-primary-hover: #27272a;
+
+  /* Brand — Tux amber, used sparingly */
+  --tux-brand:         #f5a524;
+
+  /* Status */
+  --tux-danger:        #dc2626;
+  --tux-danger-fg:     #ffffff;
+  --tux-success:       #16a34a;
+  --tux-warning:       #d97706;
+  --tux-info:          #2563eb;
+
+  /* Shape */
+  --tux-radius-sm: 4px;
+  --tux-radius:    6px;
+  --tux-radius-lg: 8px;
+  --tux-radius-xl: 12px;
+
+  /* Elevation — only floating layers get shadows */
+  --tux-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
+  --tux-shadow:    0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px -2px rgb(0 0 0 / 0.08);
+  --tux-shadow-lg: 0 2px 4px rgb(0 0 0 / 0.04), 0 16px 40px -8px rgb(0 0 0 / 0.16);
+
+  /* Type */
+  --tux-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Cantarell", "Ubuntu", sans-serif;
+  --tux-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* ═══════════════════════════════════════════════
+   DARK
+══════════════════════════════════════════════════ */
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --tux-bg:            #09090b;
+  --tux-bg-subtle:     #0e0e11;
+  --tux-surface:       #0e0e11;
+  --tux-overlay:       #151518;
+  --tux-muted:         #1c1c20;
+
+  --tux-fg:            #ededef;
+  --tux-fg-muted:      #a1a1aa;
+  --tux-fg-subtle:     #63636e;
+
+  --tux-border:        #232328;
+  --tux-border-strong: #33333a;
+  --tux-ring:          #71717a;
+
+  --tux-primary:       #fafafa;
+  --tux-primary-fg:    #09090b;
+  --tux-primary-hover: #e4e4e7;
+
+  --tux-brand:         #fbbf24;
+
+  --tux-danger:        #f05252;
+  --tux-danger-fg:     #ffffff;
+  --tux-success:       #22c55e;
+  --tux-warning:       #f59e0b;
+  --tux-info:          #60a5fa;
+
+  --tux-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --tux-shadow:    0 1px 2px rgb(0 0 0 / 0.4), 0 4px 12px -2px rgb(0 0 0 / 0.5);
+  --tux-shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 40px -8px rgb(0 0 0 / 0.7);
+}
+
+/* ═══════════════════════════════════════════════
+   TAILWIND THEME — exposes tokens as utilities
+   e.g. bg-tux-surface, text-tux-fg-muted, rounded-tux, shadow-tux-lg
+══════════════════════════════════════════════════ */
+@theme inline {
+  --color-tux-bg:            var(--tux-bg);
+  --color-tux-bg-subtle:     var(--tux-bg-subtle);
+  --color-tux-surface:       var(--tux-surface);
+  --color-tux-overlay:       var(--tux-overlay);
+  --color-tux-muted:         var(--tux-muted);
+  --color-tux-fg:            var(--tux-fg);
+  --color-tux-fg-muted:      var(--tux-fg-muted);
+  --color-tux-fg-subtle:     var(--tux-fg-subtle);
+  --color-tux-border:        var(--tux-border);
+  --color-tux-border-strong: var(--tux-border-strong);
+  --color-tux-ring:          var(--tux-ring);
+  --color-tux-primary:       var(--tux-primary);
+  --color-tux-primary-fg:    var(--tux-primary-fg);
+  --color-tux-primary-hover: var(--tux-primary-hover);
+  --color-tux-brand:         var(--tux-brand);
+  --color-tux-danger:        var(--tux-danger);
+  --color-tux-danger-fg:     var(--tux-danger-fg);
+  --color-tux-success:       var(--tux-success);
+  --color-tux-warning:       var(--tux-warning);
+  --color-tux-info:          var(--tux-info);
+
+  --radius-tux-sm: var(--tux-radius-sm);
+  --radius-tux:    var(--tux-radius);
+  --radius-tux-lg: var(--tux-radius-lg);
+  --radius-tux-xl: var(--tux-radius-xl);
+
+  --shadow-tux-sm: var(--tux-shadow-sm);
+  --shadow-tux:    var(--tux-shadow);
+  --shadow-tux-lg: var(--tux-shadow-lg);
+
+  --font-tux-sans: var(--tux-font-sans);
+  --font-tux-mono: var(--tux-font-mono);
+
+  --animate-tux-in:        tux-in 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tux-out:       tux-out 100ms ease-in forwards;
+  --animate-tux-fade-in:   tux-fade-in 160ms ease-out;
+  --animate-tux-fade-out:  tux-fade-out 120ms ease-in forwards;
+  --animate-tux-toast-in:  tux-toast-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-tux-toast-out: tux-toast-out 160ms ease-in forwards;
+
+  @keyframes tux-in {
+    from { opacity: 0; scale: 0.96; }
+    to   { opacity: 1; scale: 1; }
+  }
+  @keyframes tux-out {
+    from { opacity: 1; scale: 1; }
+    to   { opacity: 0; scale: 0.96; }
+  }
+  @keyframes tux-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes tux-fade-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+  @keyframes tux-toast-in {
+    from { opacity: 0; translate: 0 8px; scale: 0.98; }
+    to   { opacity: 1; translate: 0 0; scale: 1; }
+  }
+  @keyframes tux-toast-out {
+    from { opacity: 1; scale: 1; }
+    to   { opacity: 0; scale: 0.96; }
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   BASE
+══════════════════════════════════════════════════ */
+@layer base {
+  body {
+    background-color: var(--tux-bg);
+    color: var(--tux-fg);
+    font-family: var(--tux-font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--tux-brand) 35%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
